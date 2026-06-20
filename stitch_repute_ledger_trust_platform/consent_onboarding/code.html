@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Consent - REPUTE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+        background-color: #ECE6D6; /* aged ledger paper texture fallback */
+    }
+    .watermark-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    .watermark-text {
+        color: #A23B2E;
+        opacity: 0.12;
+        transform: rotate(-45deg);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8rem;
+        font-weight: 700;
+        white-space: nowrap;
+        user-select: none;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-variant": "#ece2c9",
+                  "inverse-surface": "#35301f",
+                  "tertiary-container": "#00321d",
+                  "surface-container-high": "#f1e8ce",
+                  "surface-container": "#f7edd4",
+                  "secondary": "#a33c2f",
+                  "primary-container": "#1b2a4a",
+                  "on-secondary-container": "#741910",
+                  "error": "#ba1a1a",
+                  "surface-tint": "#4f5e81",
+                  "on-tertiary-container": "#5f9f7b",
+                  "on-background": "#201b0c",
+                  "on-surface": "#201b0c",
+                  "outline-variant": "#c5c6cf",
+                  "surface-container-lowest": "#ffffff",
+                  "secondary-container": "#ff816e",
+                  "background": "#fff9ef",
+                  "secondary-fixed-dim": "#ffb4a8",
+                  "secondary-fixed": "#ffdad4",
+                  "surface-bright": "#fff9ef",
+                  "outline": "#75777f",
+                  "on-primary-fixed-variant": "#384668",
+                  "on-error": "#ffffff",
+                  "inverse-on-surface": "#faf0d6",
+                  "surface-dim": "#e3d9c1",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary": "#ffffff",
+                  "tertiary-fixed-dim": "#93d5ae",
+                  "inverse-primary": "#b7c6ee",
+                  "on-primary": "#ffffff",
+                  "primary-fixed-dim": "#b7c6ee",
+                  "on-tertiary-fixed-variant": "#095134",
+                  "on-primary-container": "#8392b7",
+                  "on-secondary-fixed-variant": "#83251a",
+                  "tertiary": "#001b0e",
+                  "on-secondary-fixed": "#410000",
+                  "on-error-container": "#93000a",
+                  "primary-fixed": "#d9e2ff",
+                  "surface-container-highest": "#ece2c9",
+                  "surface": "#fff9ef",
+                  "error-container": "#ffdad6",
+                  "on-surface-variant": "#45464e",
+                  "primary": "#041534",
+                  "surface-container-low": "#fdf3d9",
+                  "on-primary-fixed": "#0a1a3a",
+                  "tertiary-fixed": "#aef1c9",
+                  "on-tertiary-fixed": "#002112",
+                  "paper-texture": "#ECE6D6",
+                  "hairline": "#C9C0A8"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px",
+                  "button": "2px",
+                  "card": "0px"
+          },
+          "spacing": {
+                  "md": "16px",
+                  "xs": "4px",
+                  "margin-mobile": "16px",
+                  "gutter": "16px",
+                  "base": "8px",
+                  "sm": "8px",
+                  "xl": "32px",
+                  "margin-desktop": "48px",
+                  "lg": "24px"
+          },
+          "fontFamily": {
+                  "body-md": [
+                          "IBM Plex Sans"
+                  ],
+                  "headline-md": [
+                          "IBM Plex Mono"
+                  ],
+                  "body-lg": [
+                          "IBM Plex Sans"
+                  ],
+                  "data-table": [
+                          "IBM Plex Mono"
+                  ],
+                  "headline-lg": [
+                          "IBM Plex Mono"
+                  ],
+                  "label-caps": [
+                          "IBM Plex Mono"
+                  ]
+          },
+          "fontSize": {
+                  "body-md": [
+                          "16px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-md": [
+                          "24px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "letterSpacing": "-0.02em",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "body-lg": [
+                          "18px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "data-table": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.4",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-lg": [
+                          "32px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "letterSpacing": "-0.02em",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "label-caps": [
+                          "12px",
+                          {
+                                  "lineHeight": "1",
+                                  "fontWeight": "600"
+                          }
+                  ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-paper-texture text-on-surface antialiased min-h-screen flex flex-col items-center justify-center relative font-body-md text-body-md overflow-hidden">
+<div class="watermark-overlay">
+<div class="watermark-text">SYNTHETIC DATA — FOR DEMONSTRATION</div>
+</div>
+<main class="w-full max-w-md px-margin-mobile py-lg relative z-10">
+<header class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-sm">What we'll capture.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Your ledger acts as an irrefutable record of your work history. We need permission to observe specific data points to build your profile.</p>
+</header>
+<form action="#" class="space-y-0 border-t border-hairline border-b mb-xl" method="POST">
+<div class="flex items-start justify-between py-md border-b border-hairline group hover:bg-surface-container-lowest transition-colors">
+<div class="pr-md">
+<label class="font-headline-md text-body-lg text-primary block mb-xs cursor-pointer" for="toggle-payments">Payment notifications</label>
+<p class="font-body-md text-data-table text-on-surface-variant">Records when your app receives a payout.</p>
+</div>
+<div class="flex items-center h-full pt-1">
+<input checked="" class="w-5 h-5 rounded-none border-outline-variant text-primary focus:ring-primary bg-transparent checked:bg-primary checked:border-primary cursor-pointer appearance-none checked:before:content-['✕'] checked:before:text-paper-texture checked:before:flex checked:before:items-center checked:before:justify-center checked:before:font-headline-md checked:before:text-[14px]" id="toggle-payments" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-start justify-between py-md border-b border-hairline group hover:bg-surface-container-lowest transition-colors">
+<div class="pr-md">
+<label class="font-headline-md text-body-lg text-primary block mb-xs cursor-pointer" for="toggle-movement">Movement patterns</label>
+<p class="font-body-md text-data-table text-on-surface-variant">Validates your presence on the road during shifts.</p>
+</div>
+<div class="flex items-center h-full pt-1">
+<input checked="" class="w-5 h-5 rounded-none border-outline-variant text-primary focus:ring-primary bg-transparent checked:bg-primary checked:border-primary cursor-pointer appearance-none checked:before:content-['✕'] checked:before:text-paper-texture checked:before:flex checked:before:items-center checked:before:justify-center checked:before:font-headline-md checked:before:text-[14px]" id="toggle-movement" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-start justify-between py-md group hover:bg-surface-container-lowest transition-colors">
+<div class="pr-md">
+<label class="font-headline-md text-body-lg text-primary block mb-xs cursor-pointer" for="toggle-time">Time-of-day activity</label>
+<p class="font-body-md text-data-table text-on-surface-variant">Proves consistency in your working hours.</p>
+</div>
+<div class="flex items-center h-full pt-1">
+<input checked="" class="w-5 h-5 rounded-none border-outline-variant text-primary focus:ring-primary bg-transparent checked:bg-primary checked:border-primary cursor-pointer appearance-none checked:before:content-['✕'] checked:before:text-paper-texture checked:before:flex checked:before:items-center checked:before:justify-center checked:before:font-headline-md checked:before:text-[14px]" id="toggle-time" type="checkbox"/>
+</div>
+</div>
+</form>
+<div class="mt-xl">
+<button class="w-full bg-primary-container text-paper-texture font-headline-md text-body-lg py-md px-lg rounded-button transition-colors hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-paper-texture active:bg-tertiary-container flex items-center justify-center" type="submit">
+                Start my Shadow Ledger.
+            </button>
+</div>
+</main>
+</body></html>

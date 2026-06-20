@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Institution Verify - Audit Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#ece2c9",
+                        "inverse-surface": "#35301f",
+                        "tertiary-container": "#00321d",
+                        "surface-container-high": "#f1e8ce",
+                        "surface-container": "#f7edd4",
+                        "secondary": "#a33c2f",
+                        "primary-container": "#1b2a4a",
+                        "on-secondary-container": "#741910",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4f5e81",
+                        "on-tertiary-container": "#5f9f7b",
+                        "on-background": "#201b0c",
+                        "on-surface": "#201b0c",
+                        "outline-variant": "#c5c6cf",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ff816e",
+                        "background": "#14110C", // Overridden for dark terminal
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#ffdad4",
+                        "surface-bright": "#fff9ef",
+                        "outline": "#75777f",
+                        "on-primary-fixed-variant": "#384668",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#faf0d6",
+                        "surface-dim": "#e3d9c1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#93d5ae",
+                        "inverse-primary": "#b7c6ee",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c6ee",
+                        "on-tertiary-fixed-variant": "#095134",
+                        "on-primary-container": "#8392b7",
+                        "on-secondary-fixed-variant": "#83251a",
+                        "tertiary": "#001b0e",
+                        "on-secondary-fixed": "#410000",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-container-highest": "#ece2c9",
+                        "surface": "#14110C", // Overridden for dark terminal
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464e",
+                        "primary": "#ECE6D6", // Overridden for dark terminal text
+                        "surface-container-low": "#fdf3d9",
+                        "on-primary-fixed": "#0a1a3a",
+                        "tertiary-fixed": "#aef1c9",
+                        "on-tertiary-fixed": "#002112",
+                        // Custom terminal colors
+                        "terminal-secondary": "#9A9384",
+                        "terminal-border": "#2A2620",
+                        "stamp-red": "#A23B2E",
+                        "verified-green": "#2F6F4F"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "none": "0px" // Forcing sharp corners
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-desktop": "48px",
+                        "lg": "24px"
+                    },
+                    fontFamily: {
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Mono"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "data-table": ["IBM Plex Mono"],
+                        "headline-lg": ["IBM Plex Mono"],
+                        "label-caps": ["IBM Plex Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-table": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #14110C;
+            color: #ECE6D6;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            color: #A23B2E;
+            opacity: 0.12;
+            font-size: 4rem;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for terminal effect */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-primary min-h-screen flex flex-col relative overflow-hidden">
+<!-- Watermark -->
+<div class="watermark font-headline-lg font-bold">
+        SYNTHETIC DATA — FOR DEMONSTRATION
+    </div>
+<!-- Top Navigation Anchor (Suppressed as this is a focused terminal view, but keeping structural header) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-sm border-b border-[#2A2620] bg-background">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="terminal">terminal</span>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tighter text-primary uppercase">
+                AUDIT TERMINAL
+            </h1>
+</div>
+<button class="text-terminal-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col pt-20 px-margin-mobile md:px-margin-desktop z-10 relative max-w-4xl mx-auto w-full">
+<!-- Dossier Summary -->
+<section class="border border-[#2A2620] rounded-none mb-xl bg-surface">
+<div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#2A2620]">
+<div class="p-md flex flex-col">
+<span class="font-label-caps text-label-caps text-terminal-secondary mb-xs uppercase">Worker ID</span>
+<span class="font-headline-md text-headline-md text-primary">8829-X</span>
+</div>
+<div class="p-md flex flex-col">
+<span class="font-label-caps text-label-caps text-terminal-secondary mb-xs uppercase">Confidence Score</span>
+<span class="font-headline-md text-headline-md text-primary">78</span>
+</div>
+<div class="p-md flex flex-col">
+<span class="font-label-caps text-label-caps text-terminal-secondary mb-xs uppercase">Verified Tenure</span>
+<span class="font-headline-md text-headline-md text-primary">3 Years</span>
+</div>
+</div>
+</section>
+<!-- Terminal Audit Log -->
+<section class="flex-grow border border-[#2A2620] rounded-none mb-xl bg-[#0a0806] flex flex-col font-data-table text-data-table">
+<div class="border-b border-[#2A2620] p-sm bg-[#14110C] flex justify-between items-center">
+<span class="text-terminal-secondary font-label-caps text-label-caps">SYSTEM.LOG // VERIFICATION_SEQUENCE</span>
+<span class="flex gap-2">
+<span class="w-3 h-3 border border-[#2A2620] rounded-full"></span>
+<span class="w-3 h-3 border border-[#2A2620] rounded-full"></span>
+<span class="w-3 h-3 border border-[#2A2620] rounded-full"></span>
+</span>
+</div>
+<div class="p-md flex flex-col gap-sm overflow-y-auto" id="terminal-output">
+<div class="flex gap-md">
+<span class="text-terminal-secondary">[09:44:01]</span>
+<span class="text-terminal-secondary">Receiving verified profile...</span>
+</div>
+<div class="flex gap-md">
+<span class="text-terminal-secondary">[09:44:02]</span>
+<span class="text-terminal-secondary">Decrypting ledger hashes...</span>
+</div>
+<div class="flex gap-md">
+<span class="text-terminal-secondary">[09:44:04]</span>
+<span class="text-terminal-secondary">Cross-referencing ZK-proofs...</span>
+</div>
+<div class="flex gap-md mt-sm">
+<span class="text-[#2F6F4F] font-bold">[09:44:05]</span>
+<span class="text-[#2F6F4F] font-bold bg-[#0a1a10] px-xs border border-[#2F6F4F]">VERIFICATION COMPLETE</span>
+</div>
+<div class="flex gap-md animate-pulse mt-xs">
+<span class="text-terminal-secondary">&gt;_</span>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<section class="flex flex-col sm:flex-row gap-md pb-xl">
+<button class="flex-1 bg-[#2F6F4F] text-white font-headline-md text-headline-md py-md rounded-none hover:bg-opacity-90 transition-opacity flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                Approve
+            </button>
+<button class="flex-1 border border-[#A23B2E] text-[#A23B2E] font-headline-md text-headline-md py-md rounded-none hover:bg-[#A23B2E] hover:text-white transition-colors flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+                Decline
+            </button>
+</section>
+</main>
+</body></html>

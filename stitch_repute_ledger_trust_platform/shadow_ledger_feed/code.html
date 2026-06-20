@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>REPUTE - Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#ece2c9",
+                        "inverse-surface": "#35301f",
+                        "tertiary-container": "#00321d",
+                        "surface-container-high": "#f1e8ce",
+                        "surface-container": "#f7edd4",
+                        "secondary": "#a33c2f",
+                        "primary-container": "#1b2a4a",
+                        "on-secondary-container": "#741910",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4f5e81",
+                        "on-tertiary-container": "#5f9f7b",
+                        "on-background": "#201b0c",
+                        "on-surface": "#201b0c",
+                        "outline-variant": "#c5c6cf",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ff816e",
+                        "background": "#fff9ef",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#ffdad4",
+                        "surface-bright": "#fff9ef",
+                        "outline": "#75777f",
+                        "on-primary-fixed-variant": "#384668",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#faf0d6",
+                        "surface-dim": "#e3d9c1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#93d5ae",
+                        "inverse-primary": "#b7c6ee",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c6ee",
+                        "on-tertiary-fixed-variant": "#095134",
+                        "on-primary-container": "#8392b7",
+                        "on-secondary-fixed-variant": "#83251a",
+                        "tertiary": "#001b0e",
+                        "on-secondary-fixed": "#410000",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-container-highest": "#ece2c9",
+                        "surface": "#fff9ef",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464e",
+                        "primary": "#041534",
+                        "surface-container-low": "#fdf3d9",
+                        "on-primary-fixed": "#0a1a3a",
+                        "tertiary-fixed": "#aef1c9",
+                        "on-tertiary-fixed": "#002112"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        md: "16px",
+                        xs: "4px",
+                        "margin-mobile": "16px",
+                        gutter: "16px",
+                        base: "8px",
+                        sm: "8px",
+                        xl: "32px",
+                        "margin-desktop": "48px",
+                        lg: "24px"
+                    },
+                    fontFamily: {
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Mono"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "data-table": ["IBM Plex Mono"],
+                        "headline-lg": ["IBM Plex Mono"],
+                        "label-caps": ["IBM Plex Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "data-table": ["14px", { lineHeight: "1.4", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-caps": ["12px", { lineHeight: "1", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .ledger-line {
+            border-bottom: 1px solid #C9C0A8;
+        }
+        .stamp-scalloped {
+            mask-image: radial-gradient(circle at 100% 50%, transparent 20%, #000 21%, #000 79%, transparent 80%), radial-gradient(circle at 0 50%, transparent 20%, #000 21%);
+            mask-size: 12px 100%;
+            mask-position: -6px 0;
+            border: 2px solid #2F6F4F;
+            border-radius: 50%;
+        }
+        .watermark {
+            color: rgba(162, 59, 46, 0.12); /* #A23B2E at 12% */
+            transform: rotate(-45deg);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#ECE6D6] text-on-surface min-h-screen font-body-md overflow-x-hidden relative">
+<!-- Watermark Overlay -->
+<div class="fixed inset-0 z-0 flex items-center justify-center overflow-hidden pointer-events-none">
+<div class="watermark font-headline-lg text-headline-lg font-bold tracking-widest uppercase">
+            SYNTHETIC DATA — FOR DEMONSTRATION
+        </div>
+<div class="watermark font-headline-lg text-headline-lg font-bold tracking-widest uppercase absolute top-[20%] left-[-20%]">
+            SYNTHETIC DATA — FOR DEMONSTRATION
+        </div>
+<div class="watermark font-headline-lg text-headline-lg font-bold tracking-widest uppercase absolute bottom-[20%] right-[-20%]">
+            SYNTHETIC DATA — FOR DEMONSTRATION
+        </div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-sm bg-background dark:bg-surface border-b border-outline-variant transition-colors duration-100 active:bg-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="account_balance">account_balance</span>
+<span class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary dark:text-primary-fixed">REPUTE</span>
+</div>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer hover:bg-surface-container-high rounded p-1 transition-colors" data-icon="account_circle">account_circle</span>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[72px] pb-[80px] px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto relative z-10">
+<!-- Header & Verification Stamp -->
+<div class="flex justify-between items-start mb-lg mt-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Shadow Ledger</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-xs">WORKER ID: 8829-X • IMMUTABLE RECORD</p>
+</div>
+<div class="stamp-scalloped flex items-center justify-center w-[100px] h-[100px] rotate-[-3deg] bg-surface-container-lowest/50 backdrop-blur-sm shadow-sm relative">
+<div class="absolute inset-1 border border-[#2F6F4F] rounded-full flex flex-col items-center justify-center text-center p-2 bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[#2F6F4F] text-[24px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-[#2F6F4F] text-[9px] leading-tight mt-1 font-bold">CHAIN<br/>VERIFIED</span>
+</div>
+</div>
+</div>
+<!-- Ledger Container -->
+<div class="bg-surface-container-lowest border border-[#C9C0A8] rounded-none">
+<!-- Table Header -->
+<div class="flex items-center px-md py-sm ledger-line bg-surface-container-low font-label-caps text-label-caps text-on-surface-variant">
+<div class="w-24">DATE</div>
+<div class="w-10 text-center">TYPE</div>
+<div class="flex-1 px-sm">EVENT / RECORD</div>
+<div class="w-32 text-right">HASH SIGNATURE</div>
+</div>
+<!-- Ledger Entries -->
+<div class="flex flex-col">
+<!-- Entry 1 -->
+<div class="flex items-center px-md py-lg ledger-line hover:bg-surface-container-low transition-colors group">
+<div class="w-24 font-data-table text-data-table text-on-surface">12 Mar</div>
+<div class="w-10 flex justify-center">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-1 px-sm">
+<span class="font-body-md text-body-md text-on-surface font-semibold">₹287 payout received</span>
+<div class="font-label-caps text-[10px] text-on-surface-variant mt-1">Platform: DeliverNet • Ref: TR-9921A</div>
+</div>
+<div class="w-32 text-right">
+<span class="font-data-table text-data-table text-outline bg-surface-container px-1 py-0.5 rounded-[2px] font-mono text-[11px]">0x82f...a1c</span>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="flex items-center px-md py-lg ledger-line hover:bg-surface-container-low transition-colors group">
+<div class="w-24 font-data-table text-data-table text-on-surface">12 Mar</div>
+<div class="w-10 flex justify-center">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="route">route</span>
+</div>
+<div class="flex-1 px-sm">
+<span class="font-body-md text-body-md text-on-surface">Active 12:30pm–3:00pm</span>
+<div class="font-label-caps text-[10px] text-on-surface-variant mt-1">Zone: Central Hub • Distance: 14.2km</div>
+</div>
+<div class="w-32 text-right">
+<span class="font-data-table text-data-table text-outline bg-surface-container px-1 py-0.5 rounded-[2px] font-mono text-[11px]">0x11a...9b4</span>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="flex items-center px-md py-lg ledger-line hover:bg-surface-container-low transition-colors group">
+<div class="w-24 font-data-table text-data-table text-on-surface">11 Mar</div>
+<div class="w-10 flex justify-center">
+<span class="material-symbols-outlined text-primary group-hover:text-secondary transition-colors" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-1 px-sm">
+<span class="font-body-md text-body-md text-on-surface font-semibold">₹190 payout received</span>
+<div class="font-label-caps text-[10px] text-on-surface-variant mt-1">Platform: RideNow • Ref: TR-8842B</div>
+</div>
+<div class="w-32 text-right">
+<span class="font-data-table text-data-table text-outline bg-surface-container px-1 py-0.5 rounded-[2px] font-mono text-[11px]">0xbc4...f22</span>
+</div>
+</div>
+<!-- Entry 4 (Generated to fill space) -->
+<div class="flex items-center px-md py-lg hover:bg-surface-container-low transition-colors group">
+<div class="w-24 font-data-table text-data-table text-on-surface opacity-60">10 Mar</div>
+<div class="w-10 flex justify-center opacity-60">
+<span class="material-symbols-outlined text-primary" data-icon="star">star</span>
+</div>
+<div class="flex-1 px-sm opacity-60">
+<span class="font-body-md text-body-md text-on-surface">Rating Received: 4.8</span>
+<div class="font-label-caps text-[10px] text-on-surface-variant mt-1">Source: Customer Feedback Aggregator</div>
+</div>
+<div class="w-32 text-right opacity-60">
+<span class="font-data-table text-data-table text-outline bg-surface-container px-1 py-0.5 rounded-[2px] font-mono text-[11px]">0x3e1...7d0</span>
+</div>
+</div>
+</div>
+<!-- Ledger Footer -->
+<div class="bg-surface-variant border-t border-[#C9C0A8] px-md py-sm flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">END OF RECORD • PAGE 1 OF 14</span>
+<button class="border border-[#C9C0A8] bg-transparent text-primary font-headline-md text-data-table px-sm py-1 rounded-[2px] hover:bg-surface-container-high transition-colors">LOAD PREVIOUS</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-background px-xs md:hidden border-t border-outline-variant transition-transform active:scale-95">
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-low p-2 rounded w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-caps text-label-caps mt-1">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low p-2 rounded w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-caps text-label-caps mt-1">Score</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low p-2 rounded w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+<span class="font-label-caps text-label-caps mt-1">Share</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low p-2 rounded w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-caps text-label-caps mt-1">Verify</span>
+</a>
+</nav>
+</body></html>

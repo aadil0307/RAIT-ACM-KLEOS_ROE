@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>REPUTE - Reliability Score</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&amp;family=IBM+Plex+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#ece2c9",
+                        "inverse-surface": "#35301f",
+                        "tertiary-container": "#00321d",
+                        "surface-container-high": "#f1e8ce",
+                        "surface-container": "#f7edd4",
+                        "secondary": "#a33c2f",
+                        "primary-container": "#1b2a4a",
+                        "on-secondary-container": "#741910",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#4f5e81",
+                        "on-tertiary-container": "#5f9f7b",
+                        "on-background": "#201b0c",
+                        "on-surface": "#201b0c",
+                        "outline-variant": "#c5c6cf",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#ff816e",
+                        "background": "#fff9ef",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#ffdad4",
+                        "surface-bright": "#fff9ef",
+                        "outline": "#75777f",
+                        "on-primary-fixed-variant": "#384668",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#faf0d6",
+                        "surface-dim": "#e3d9c1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#93d5ae",
+                        "inverse-primary": "#b7c6ee",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c6ee",
+                        "on-tertiary-fixed-variant": "#095134",
+                        "on-primary-container": "#8392b7",
+                        "on-secondary-fixed-variant": "#83251a",
+                        "tertiary": "#001b0e",
+                        "on-secondary-fixed": "#410000",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-container-highest": "#ece2c9",
+                        "surface": "#fff9ef",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464e",
+                        "primary": "#041534",
+                        "surface-container-low": "#fdf3d9",
+                        "on-primary-fixed": "#0a1a3a",
+                        "tertiary-fixed": "#aef1c9",
+                        "on-tertiary-fixed": "#002112",
+                        "ledger-paper": "#ECE6D6",
+                        "verified-green": "#2F6F4F",
+                        "amber-warn": "#B8862E",
+                        "stamp-red": "#A23B2E",
+                        "ink-navy": "#1B2A4A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-desktop": "48px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["IBM Plex Sans"],
+                        "headline-md": ["IBM Plex Mono"],
+                        "body-lg": ["IBM Plex Sans"],
+                        "data-table": ["IBM Plex Mono"],
+                        "headline-lg": ["IBM Plex Mono"],
+                        "label-caps": ["IBM Plex Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-table": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #ECE6D6; color: #201b0c; font-family: 'IBM Plex Sans', sans-serif; }
+        .hairline { border-color: #C9C0A8; border-width: 1px; }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 6rem;
+            color: #A23B2E;
+            opacity: 0.12;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+            font-weight: 700;
+        }
+        .canvas-content { position: relative; z-index: 10; padding-top: 64px; padding-bottom: 64px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen">
+<!-- Watermark -->
+<div class="watermark">SYNTHETIC DATA — FOR DEMONSTRATION</div>
+<!-- TopAppBar (from JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile py-sm bg-background border-b border-outline-variant flat no shadows transition-colors duration-100 active:bg-surface-variant md:hidden">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary">REPUTE</span>
+</div>
+<button class="text-primary hover:bg-surface-container-high p-2 rounded-sm transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col h-full py-lg h-screen w-80 rounded-r-none border-r border-outline-variant flat no shadows bg-surface-container-low transition-all duration-200 fixed left-0 top-0 z-40">
+<div class="px-lg pb-lg border-b border-outline-variant mb-4">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary">REPUTE</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Worker Profile" class="w-12 h-12 rounded-sm border border-outline-variant object-cover" data-alt="A stark, high-contrast black and white professional portrait of a worker in a uniform, against a plain background, embodying a bureaucratic identity photo style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcAtiW_hmjihU4398R5UrljWkB07huORvDfJiz8lmkTSq7BsQO88Tj1VkjeVwxZlhO4f-DZZRiU6VWfZG-NCKVI2xiRsUHSmc3uigrp9SIaHRBhmMc6dJxP4LevGFzMNlgfTynrp_yVn23s5IS9ZfWdxUPNjVsGC4e_UdPhfLqZk63jR_sZyj_Nq-RY6-IWSobPVmW5fu66rCd9CuYmTKorqfhcsihpyVHnTqvkQhPSXaD9UKMlGnPl05PsFDWD1Ys-mSFiZRGfW8W"/>
+<div>
+<div class="font-headline-md text-headline-md text-primary">ID: 8829-X</div>
+</div>
+</div>
+<div class="font-body-md text-body-md text-on-surface">Verified Gig Worker</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Since 2021</div>
+</div>
+</div>
+<nav class="flex-1 px-sm">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-md py-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high rounded-sm transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                        Account Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-md py-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high rounded-sm transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                        Audit Logs
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-md py-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high rounded-sm transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+                        Privacy Policy
+                    </a>
+</li>
+</ul>
+</nav>
+<div class="px-sm mt-auto">
+<a class="flex items-center gap-3 px-md py-sm font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high rounded-sm transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="canvas-content md:ml-80 min-h-screen flex flex-col px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<section class="mt-xl mb-lg border-b hairline pb-lg">
+<div class="flex flex-col items-center text-center">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Reliability Score</h2>
+<div class="text-[120px] font-headline-lg font-bold leading-none tracking-tighter" style="color: #1B2A4A;">78</div>
+<p class="font-body-md text-body-md text-on-surface mt-sm max-w-md">Your score reflects 36 months of consistent gig activity.</p>
+</div>
+</section>
+<!-- Factor List (Receipt Style) -->
+<section class="max-w-2xl mx-auto w-full mb-xl">
+<div class="border hairline bg-surface-container-lowest">
+<div class="border-b hairline px-md py-xs bg-surface-variant">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Computation Ledger</span>
+</div>
+<ul class="flex flex-col">
+<li class="flex justify-between items-center px-md py-sm border-b hairline">
+<span class="font-data-table text-data-table text-on-surface">No payout gap over 14 days in 12 months</span>
+<span class="font-data-table text-data-table font-bold" style="color: #2F6F4F;">+10</span>
+</li>
+<li class="flex justify-between items-center px-md py-sm border-b hairline">
+<span class="font-data-table text-data-table text-on-surface">One gap longer than 2 weeks in early 2025</span>
+<span class="font-data-table text-data-table font-bold" style="color: #B8862E;">-15</span>
+</li>
+<li class="flex justify-between items-center px-md py-sm">
+<span class="font-data-table text-data-table text-on-surface">98% shift completion rate</span>
+<span class="font-data-table text-data-table font-bold" style="color: #2F6F4F;">+5</span>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-background px-xs border-t border-outline-variant flat no shadows transition-transform active:scale-95 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-caps text-label-caps">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-low w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-label-caps">Score</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="ios_share">ios_share</span>
+<span class="font-label-caps text-label-caps">Share</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-low w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="verified_user">verified_user</span>
+<span class="font-label-caps text-label-caps">Verify</span>
+</a>
+</nav>
+</body></html>
